@@ -48,7 +48,8 @@ regression scored higher at default SGD settings (group F1 0.8856 vs
 0.8704), but after parameter optimisation and group cross-validation
 confirmation, tuned SGD passes it: group F1 **0.8972**, random F1
 **0.9389**, CV F1 mean 0.8957. Tuned SGD is our current model —
-experiments 06–07 in `model_components_trial/`.
+experiments 06–07 in `model_components_trial/`; cross-validation-only
+selection (experiment 07) sets `alpha=1e-6`, CV F1 mean 0.8996.
 
 ### 3. What remains open
 
