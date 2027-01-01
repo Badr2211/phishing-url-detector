@@ -120,20 +120,23 @@ precision 0.9228, recall 0.8729, FP 1,904, FN 3,314, fit 25.7s.
 It also passes the first prototype's random-split score (0.9339) and
 comes close to its group score (0.9033), while keeping online learning.
 
-### 07 — SGD cross-validation confirmation
+### 07 — SGD optimisation with cross-validation only
 
-`07_sgd_cross_validation.ipynb`
+`07_sgd_cv_optimization.ipynb`
 
-The winner was screened on one split, so we confirmed it with 5-fold
-group cross-validation by registered domain (zero domain overlap in
-every fold), inside the training rows only:
+One clean method: every alpha is judged by 5-fold group cross-validation
+by registered domain (zero domain overlap in every fold), then the winner
+is measured once on the held-out group test split.
 
-| Candidate | CV F1 mean ± std |
+| alpha | CV F1 mean ± std |
 |---|---|
-| `alpha=3e-7`, 100 epochs | **0.8957 ± 0.0203** |
-| `alpha=3e-7` | 0.8953 ± 0.0196 |
-| `alpha=3e-7`, average | 0.8928 ± 0.0190 |
-| default `alpha=1e-5` | 0.8874 ± 0.0070 |
+| 1e-7 | 0.8882 ± 0.0260 |
+| 3e-7 | 0.8957 ± 0.0203 |
+| **1e-6** | **0.8996 ± 0.0141** |
+| 3e-6 | 0.8987 ± 0.0094 |
+| 1e-5 | 0.8876 ± 0.0065 |
 
-The same setting wins the screening and the cross-validation, so the
-choice is not a lucky split. The tuned SGD is our current model.
+Cross-validation changes the answer: `alpha=1e-6` wins on mean and is
+more stable than the single-split winner `3e-7`. Final test measurement:
+precision 0.93, recall 0.86, F1 0.89, FP 1,707, FN 3,698.
+This tuned SGD is our current model.
